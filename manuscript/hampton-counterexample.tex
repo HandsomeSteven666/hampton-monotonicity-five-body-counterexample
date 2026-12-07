@@ -1,0 +1,136 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A Five-Body Counterexample to Hampton's Monotonicity Conjecture at a Critical Exponent},pdfauthor={Xiuzhi Yang},pdfsubject={Five-body planar central configurations and critical-fiber counting}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Ac}{A_{\mathrm c}}
+\newcommand{\Cfive}{C_5}
+\title{A Five-Body Counterexample to Hampton's Monotonicity Conjecture at a Critical Exponent}
+\author{Xiuzhi Yang}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a computer-assisted counterexample to the monotonicity of the number of equal-mass planar central configurations as the exponent of the homogeneous interaction increases, when configurations at critical exponents are included and each distinct configuration is counted once. For five labeled masses, modulo translation, positive scaling, and proper rotation, we certify at least 594 configurations at \(A=151/20\) and exactly 474 at a larger exponent \(\Ac\approx7.563672008373343\). The critical fiber consists of five regular shapes and the degenerate centered square after relabeling and reflection. Its certification combines a quantitative local isolation argument with an exhaustive interval search. On both sufficiently close punctured sides of \(\Ac\) the count is 594. The comparison restricted to regular parameters is not resolved by this example.
+\end{abstract}
+
+\section{Statement and conventions}
+Hampton \cite[Conjecture~6]{hampton} conjectured that the number of equal-mass planar central configurations does not decrease with the exponent. He also described a centered-square bifurcation in the five-body problem near \(A=7.5637\) \cite[Section~3.3]{hampton}. Our contribution is the rigorous count of the critical fiber, not the initial observation of the bifurcation. We use his convention: the Newtonian case is \(A=3\).
+
+For five unit masses let \(\Cfive(A)\) count solutions of
+\[
+ \sum_{j\ne i}(q_i-q_j)|q_i-q_j|^{-A}=\lambda q_i,
+ \qquad \sum_{i=1}^5 q_i=0,\qquad q_i\ne q_j,
+\]
+up to positive scaling and proper rotation after fixing the center of mass. Labels are retained, reflection is not part of the quotient, and a degenerate point is counted once. Write \(t=2^{-A/2}\) and
+\[
+ C(A)=(5A^2-12A+8)t+(10A-12)t^2+4At^3+4t^4-2A.
+\]
+\begin{theorem}\label{thm:count}
+There is a unique zero \(\Ac\) of \(C\) in \((7.563672008373,7.563672008374)\). The counts satisfy
+\[
+ \Cfive(151/20)\ge594>474=\Cfive(\Ac).
+\]
+Moreover, there exists \(\delta>0\) such that \(\Cfive(A)=594\) for \(0<|A-\Ac|<\delta\).
+\end{theorem}
+The first inequality is a lower bound; we do not require exact enumeration at \(151/20\), nor assert that it belongs to the neighborhood in the final sentence. The precise definition of \(\Ac\) is by the equation, not by its decimal approximation. An all-parameter statement without an explicit restriction to regular parameters is false under the stated convention. This result does not imply a decrease between two regular parameters.
+
+\section{Isolating the degenerate square}
+The reference ordering is \(q^0=((0,0),(1,0),(0,1),(-1,0),(0,-1))\). For \(\lambda=1+2t+2t^2\) it is a critical point of
+\[
+ W_A(q)=\frac{\lambda}{2}\sum_i|q_i|^2+
+ \frac{1}{A-2}\sum_{i<j}|q_i-q_j|^{2-A}.
+\]
+The Hessian on the full position space has characteristic polynomial
+\[
+ z(z-\lambda)^2(z-A\lambda)(z-2At)
+ \bigl(z-A(1+2t^2)\bigr)
+ \bigl(z^2-S(A)z+C(A)\bigr)^2,
+ \quad S(A)=3A+2At+4t^2-4 .
+\]
+The zero rotation mode is omitted in the local slice. Exact algebra and interval evaluation give the root bracket and \(-2.687<C'(A)<-2.686\) at the root, and a two-dimensional kernel with positive definite complement. For the exhaustive search the parameter enclosure has the adjacent binary64 endpoints \verb|0x1.e41333c26895dp+2| and \verb|0x1.e41333c26895ep+2|.
+
+Write the displacement as \(k+w\) in kernel and complementary coordinates. Solving the complementary stationarity equation gives a reduced potential \(G(k)\) whose quartic part is
+\[
+ Q_4(k)=r^4\{B_a+(B_d-B_a)\sin^2(2\theta)\},
+ \qquad 0.7292<B_a<0.7294,\quad -1.4340<B_d<-1.4338 .
+\]
+The certified coefficients include the correction from eliminating the complement. The local verifier proves uniqueness of the complementary solution in the required tube and bounds
+\[
+ \|\nabla G(k)-\nabla Q_4(k)\|\le12000 r^5,
+ \qquad \|\nabla Q_4(k)\|>2.9168r^3.
+\]
+At \(R=23/2000\), \(12000R^2=1.587<2.9168\); hence there is no nonsquare critical point in the certified physical-slice ball. The companion proof gives the interval tensor calculations, implicit elimination estimates, and their code entry points.
+
+In the global chart the data are centered, scaled to the fixed multiplier and rotated to the reference slice by the normalization map \(\Phi\). Its derivative at the square is the projection \(P\) removing scale and rotation, and \(\|D^2\Phi\|<25\) on the required position ball of radius \(\rho=3/250\). Two terminal tests follow. A box in the prescribed chart cube of coordinate halfwidth \(1/512\) maps into the isolated ball. More generally let \(E\) and \(M\) be rational upper bounds on squared position displacement and squared projected displacement. A box qualifies when
+\[
+ E<\rho^2,\qquad T=R-25E/2>0,\qquad M<T^2 .
+\]
+Both terminal types are checked independently using exact rational endpoints.
+
+\section{Global certification and count}
+Normalize a body farthest from the center of mass to \(z_1=1\), write \(z_i\in\mathbb{C}\), and eliminate \(z_5=-(1+z_2+z_3+z_4)\). The six real coordinates for \(z_2,z_3,z_4\) lie in the closed cube \([-1,1]^6\). Sorting and reflection selection remove duplicate chart representatives without assuming any spatial symmetry. Let
+\[
+ I=\sum_i |z_i|^2,\quad U=\sum_{i<j}|z_i-z_j|^{2-A},\quad
+ H_i=I\sum_{j\ne i}(z_i-z_j)|z_i-z_j|^{-A}-Uz_i .
+\]
+The identities \(\sum_i H_i=\sum_i\overline{z_i}H_i=0\) imply that solving \(H_2=H_3=H_4=0\) is sufficient away from collisions: the two remaining components reduce to \((1-\overline{z_5})H_1=0\), whose coefficient is nonzero.
+
+To exclude boxes meeting collision sets, partition the bodies into separated clusters. Write \(S\) for the total within-cluster inertia, \(T\) for the sum of within-cluster pair potentials, \(U_R\) for cross-cluster pair potential, and \(X\) for cross-cluster force paired with displacement from each cluster center. At a central configuration, summing the internal-work identities gives
+\[
+ (I-S)T+IX-U_R S=0.
+\]
+The exclusion uses a positive lower bound on \(I-S\) and a lower bound on \(T\), without requiring an upper bound on a potential at collision. Other boxes are handled by interval residual and mean-value bounds or Krawczyk inclusion. A box is subdivided unless exclusion, a unique regular root, or the certified square terminal applies. An unresolved terminal would invalidate the count.
+
+The 33 selected tasks give 23{,}013{,}844 processed calls over four nested grids; the 524{,}288 finest initial leaf indices are covered exactly once. Table~\ref{tab:run} distinguishes the partition records from the root count. No unresolved terminal occurred. The 137 regular terminal records are separately verified by Arb automatic differentiation and assigned to five distinct regular shapes by certified transformations and uniqueness. The singular terminals are independently enclosed in the square neighborhood. The C search, including its directed-rounding interval operations, remains part of the computational trust base; the recorded-run verifier does not independently replay its individual negative decisions.
+
+\begin{table}[ht]
+\centering
+\caption{Selected tasks for the critical fiber. Terminals are boxes, not distinct shapes.}
+\label{tab:run}
+\begin{tabular}{lrrrr}
+\toprule
+Grid & Tasks & Calls & Regular & Square \\
+\midrule
+Coarse & 7 & 9{,}511{,}220 & 129 & 783 \\
+Fine & 15 & 4{,}144{,}424 & 7 & 1{,}530 \\
+Deep & 7 & 329{,}863 & 1 & 0 \\
+Micro & 4 & 9{,}028{,}337 & 0 & 18{,}844 \\
+\midrule
+Total & 33 & 23{,}013{,}844 & 137 & 21{,}157 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A shape with proper rotational stabilizer of order \(s\) gives \(5!/s\) labeled configurations in the proper-rotation quotient. All six critical shapes have certified reflection symmetry after relabeling, so no extra mirror factor is needed. Their proper rotation orders are \(5,4,2,1,1,1\): the regular pentagon, centered square, collinear class, and three further regular shapes. The weights are \(24,30,60,120,120,120\), summing to 474. At \(A=151/20\), seven distinct shapes obtained by separate certified regular-root inclusions have verified weights \(30,60,120,120,24,120,120\). They yield the lower bound 594. The parameter ordering then gives the first part of Theorem~\ref{thm:count}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.94\linewidth]{critical-shapes.png}
+\caption{Numerical illustrations of the six critical shapes. The orbit weights and counts are certified independently of the drawing.}
+\end{figure}
+
+\section{Counts near the critical exponent}
+Put \(\mu=A-\Ac\). At the square, the coefficient of \(r^2/2\) in the reduced potential is \(\kappa\mu+O(\mu^2)\), where \(-0.1357<\kappa<-0.1355\). The angle equation factors as
+\[
+ r^4\sin(4\theta)\bigl[2(B_d-B_a)+O(|\mu|+r^2)\bigr]=0 .
+\]
+The nonzero nearby critical points are therefore axial or diagonal. Their squared radial coordinate satisfies \(r^2=-\kappa\mu/(4B)+O(\mu^2)\), with \(B=B_a\) for axes and \(B=B_d\) for diagonals. There are four diagonal branches on the lower side and four axial branches on the upper side, in addition to the square. These solutions are regular away from the bifurcation: along these reflection-fixed lines the radial and angular second derivatives have opposite signs and the complement stays positive.
+
+For completeness, fix inertia one. A sequence of configurations at exponents near \(\Ac>2\) cannot approach collision. Indeed, grouping indices by limiting position, a cluster at a nonzero center gives a bound on \(\lambda\) upon summing its equations. In a colliding cluster the internal-work identity has bounded \(\lambda\) times vanishing cluster inertia on one side, and a positive within-cluster sum of powers \(r_{ij}^{2-A}\) plus vanishing cross-cluster work on the other. This is a contradiction. Compactness now excludes configurations that fail to converge to one of the certified critical shapes. The 444 regular points persist by the implicit-function theorem. Each of the 30 labeled squares accounts for five points on either punctured side, giving \(444+30\cdot5=594\). The same local dip is \(7,6,7\) when relabeling and mirrors are also identified: each set of four daughter points is one orbit under the square's rotational stabilizer acting on the two-dimensional kernel.
+
+\section{Reproducibility and scope}
+The companion Chinese technical proof and the certificate archive specify the chart, local bounds, arithmetic assumptions, raw selected records, source code, and software versions. Verification of the recorded local, coverage, and regular-terminal data uses \texttt{python -O verify\_recorded.py}. A fresh exhaustive search with the included C source uses \texttt{python rerun\_global.py}. The interval-search implementation adapts code from \cite{genchase}; the source attribution and upstream Apache-2.0 notices are preserved. No earlier numerical count is used as a completeness premise.
+
+The result is specific to an all-parameter count of actual distinct configurations. A count restricted to regular parameters, or a replacement at a critical point by weighted local multiplicity, is not the assertion tested here. This manuscript has not been peer reviewed.
+
+\section*{AI assistance}
+ChatGPT was used to assist the derivations.
+
+\begin{thebibliography}{9}
+\bibitem{hampton} M. Hampton, Planar \(N\)-body central configurations with a homogeneous potential, \emph{Celestial Mechanics and Dynamical Astronomy} \textbf{131} (2019), article 20. \href{https://doi.org/10.1007/s10569-019-9898-0}{doi:10.1007/s10569-019-9898-0}.
+\bibitem{genchase} ChaseHendrick/GENChase, \emph{Five-vortex equilibria: research report and code}, software at commit \texttt{f8ae2ff35b4fc3ff7ba758b203853174ff6ec461}, 2026. \href{https://github.com/ChaseHendrick/GENChase/tree/f8ae2ff35b4fc3ff7ba758b203853174ff6ec461/research/five-vortex-equilibria}{Archived source tree}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript title and the revision used."
+title: "A Five-Body Counterexample to Hampton's Monotonicity Conjecture at a Critical Exponent"
+type: software
+authors:
+  - family-names: Yang
+    given-names: Xiuzhi
+preferred-citation:
+  type: manuscript
+  title: "A Five-Body Counterexample to Hampton's Monotonicity Conjecture at a Critical Exponent"
+  authors:
+    - family-names: Yang
+      given-names: Xiuzhi
+  year: 2026
